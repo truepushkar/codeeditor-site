@@ -1,8 +1,10 @@
 # Code Editor — site
 
+**Live: <https://truepushkar.github.io/codeeditor-site/>**
+
 The marketing site for [Code Editor](https://github.com/nullstacks/CodeEditor), a code and
 plain-text editor for Android. Static HTML, CSS and vanilla JS. No build step, no dependencies,
-no framework.
+no framework. Published from `main` with GitHub Pages.
 
 ```
 index.html          the page

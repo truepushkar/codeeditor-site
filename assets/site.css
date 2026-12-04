@@ -415,6 +415,10 @@ img.white { filter: brightness(0) invert(1); }
   color: var(--ink-2);
 }
 .hint a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (max-width: 760px) {
+  /* an inline link in running text still needs a 44px band on a touch screen */
+  .hint a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+}
 .hint a:hover { color: var(--ink); }
 
 /* ------------------------------------------------------------------- stage */
