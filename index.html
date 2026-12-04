@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Editor: a code editor for Android</title>
+<meta name="description" content="Syntax highlighting, tabs, find and replace, and eight themes on Android 7.0 and up. Download the signed APK, free.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Code Editor: a code editor for Android">
+<meta property="og:description" content="Syntax highlighting, tabs, find and replace, and eight themes on Android 7.0 and up. Free, signed APK.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/shot-editor.png">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>
+  /* Arm the hero's entrance only when motion is allowed, and before the first
+     paint, so a slow or blocked script cannot leave the hero hidden. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("m-enter", "js");
+  }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#main">
+    <img src="assets/img/logo.svg" alt="">
+    <span>Code Editor</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="#editor">the editor</a>
+    <a href="#themes">themes</a>
+    <a href="#install">install</a>
+    <a href="#faq">questions</a>
+    <a class="cta" href="https://github.com/nullstacks/CodeEditor/releases/latest">download apk</a>
+  </nav>
+  <details class="menu">
+    <summary><span class="vh">Menu</span><span class="burger"><i></i><i></i><i></i></span></summary>
+    <nav aria-label="Menu">
+      <a href="#editor">the editor</a>
+      <a href="#themes">themes</a>
+      <a href="#install">install</a>
+      <a href="#faq">questions</a>
+      <a href="https://github.com/nullstacks/CodeEditor">github</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ hero -->
+  <section class="hero" data-enter="hero">
+    <a class="avail" href="#install">
+      <span class="plats"><img src="assets/icons/android.svg" alt="">Android 7.0 and up</span>
+      <span class="on"><i></i>2.6 MB signed APK</span>
+      <span class="on2">free</span>
+    </a>
+
+    <h1>a code <img class="sp" src="assets/art/caret.svg" alt=""> editor for android.</h1>
+
+    <p class="lede">
+      Syntax highlighting for <span class="chip"><img src="assets/icons/kotlin.svg" alt="">Kotlin</span>,
+      <span class="chip"><img src="assets/icons/rust.svg" alt="">Rust</span>,
+      <span class="chip"><img src="assets/icons/py.svg" alt="">Python</span> and 26 more.<br>
+      Real tabs, find-and-replace with regex, and eight themes.
+    </p>
+
+    <div class="actions">
+      <div class="split">
+        <a class="btn dark split-main" href="https://github.com/nullstacks/CodeEditor/releases/latest">
+          <img src="assets/icons/android.svg" alt="" class="white">
+          download for android
+        </a>
+        <button class="split-more" type="button" id="dlmore" aria-expanded="false" aria-controls="dlmenu" aria-label="Other download options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="dlmenu" id="dlmenu" hidden>
+          <a href="https://github.com/nullstacks/CodeEditor/releases/download/v1.0.4/CodeEditor-1.0.4.apk">
+            <img src="assets/icons/android.svg" alt="">
+            <span class="lbl">CodeEditor-1.0.4.apk</span>
+            <span class="met">signed</span>
+          </a>
+          <a href="https://github.com/nullstacks/CodeEditor/releases">
+            <img src="assets/icons/github.svg" alt="">
+            <span class="lbl">all releases</span>
+            <span class="met">github</span>
+          </a>
+          <a href="https://github.com/nullstacks/CodeEditor#build-from-source">
+            <img src="assets/icons/kotlin.svg" alt="">
+            <span class="lbl">build from source</span>
+            <span class="met">jdks 17</span>
+          </a>
+        </div>
+      </div>
+      <a class="btn light" href="https://github.com/nullstacks/CodeEditor">
+        <img src="assets/icons/github.svg" alt="" style="width:17px;height:17px">
+        star on github
+      </a>
+    </div>
+
+    <p class="hint">Free, no account needed. Source under Apache-2.0 on <a href="https://github.com/nullstacks/CodeEditor">GitHub</a>.</p>
+  </section>
+
+  <!-- ========================================================== stage -->
+  <div class="hero-stage">
+    <div class="stage">
+      <img class="bg" src="assets/scenes/stage.svg" alt="" aria-hidden="true">
+      <div class="peek l" aria-hidden="true">
+        <img src="assets/art/bracket.svg" alt="">
+        <img src="assets/art/pip.svg" alt="" style="width:38px;height:38px;margin-top:8px">
+      </div>
+      <div class="peek r" aria-hidden="true">
+        <img src="assets/art/hop.svg" alt="" style="width:42px;height:42px">
+      </div>
+
+      <div class="win">
+        <div class="win-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-title">LineIndex.kt · Code Editor</span>
+          <span class="win-note">a working window. type in it.</span>
+        </div>
+
+        <div class="ed" id="editor">
+          <div class="ed-tabs" role="tablist" aria-label="Open files">
+            <button class="ed-tab" role="tab" aria-selected="true" id="tab-1" aria-controls="code-1" data-lang="Kotlin">
+              <img src="assets/icons/kotlin.svg" alt="">LineIndex.kt<span class="dot"></span>
+            </button>
+            <button class="ed-tab" role="tab" aria-selected="false" id="tab-2" aria-controls="code-2" data-lang="Markdown">
+              <img src="assets/icons/md.svg" alt="">README.md
+            </button>
+            <button class="ed-tab" role="tab" aria-selected="false" id="tab-3" aria-controls="code-3" data-lang="Rust">
+              <img src="assets/icons/rust.svg" alt="">search.rs
+            </button>
+            <button class="ed-tab" role="tab" aria-selected="false" id="tab-4" aria-controls="code-4" data-lang="JSON">
+              <img src="assets/icons/json.svg" alt="">theme.json
+            </button>
+          </div>
+
+          <div class="ed-body">
+            <div class="ed-gutter" aria-hidden="true" id="gutter"></div>
+            <div class="ed-code" id="code-scroll" role="tabpanel" aria-labelledby="tab-1">
+              <code id="editor-code"></code>
+            </div>
+          </div>
+
+          <div class="findbar" id="findbar" hidden>
+            <input id="fq" type="search" placeholder="find" aria-label="Find text" autocomplete="off" spellcheck="false">
+            <input id="fr" type="text" placeholder="replace" aria-label="Replace with" autocomplete="off" spellcheck="false">
+            <button class="tog" type="button" id="fcase" aria-pressed="false" aria-label="Match case">Aa</button>
+            <button class="tog" type="button" id="fword" aria-pressed="false" aria-label="Whole word">ab</button>
+            <button class="tog" type="button" id="fregex" aria-pressed="false" aria-label="Regular expression">.*</button>
+            <span class="fc" id="fcount" aria-live="polite">0/0</span>
+            <button class="tog" type="button" id="fprev" aria-label="Previous match">↑</button>
+            <button class="tog" type="button" id="fnext" aria-label="Next match">↓</button>
+            <button class="tog" type="button" id="fall" aria-label="Replace all" style="min-width:52px">all</button>
+          </div>
+
+          <div class="symbar" aria-label="Symbols">
+            <button type="button">{</button><button type="button">}</button><button type="button">(</button>
+            <button type="button">)</button><button type="button">[</button><button type="button">]</button>
+            <button type="button">&lt;</button><button type="button">&gt;</button><button type="button">=</button>
+            <button type="button">+</button><button type="button">-</button><button type="button">/</button>
+            <button type="button">;</button><button type="button">:</button><button type="button">_</button>
+            <button type="button">→</button><button type="button">⇥</button>
+          </div>
+
+          <div class="ed-status">
+            <span>Kotlin</span>
+            <span id="stat-pos">ln 1, col 1</span>
+            <span id="stat-count">42 lines</span>
+            <span class="sp">UTF-8 · LF · spaces: 4</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="stage-tag" href="#editor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <span>try find and replace: press Ctrl+F</span>
+      </a>
+    </div>
+
+    <div class="rail" aria-label="Supported languages">
+      <p>highlights</p>
+      <ul>
+        <li><img src="assets/icons/kotlin.svg" alt="">Kotlin</li>
+        <li><img src="assets/icons/java.svg" alt="">Java</li>
+        <li><img src="assets/icons/py.svg" alt="">Python</li>
+        <li><img src="assets/icons/javascript.svg" alt="">JavaScript</li>
+        <li><img src="assets/icons/ts.svg" alt="">TypeScript</li>
+        <li><img src="assets/icons/rust.svg" alt="">Rust</li>
+        <li><img src="assets/icons/json.svg" alt="">JSON</li>
+        <li><img src="assets/icons/md.svg" alt="">Markdown</li>
+        <li class="more">and 24 more sets</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- =================================================== statement -->
+  <section class="wrap sect say">
+    <h2 class="vh">What it does</h2>
+    <p class="statement">
+      open a file from anywhere on your phone. the editor keeps
+      your tabs, your line numbers and
+      your place in the file, then gets out of the way.
+    </p>
+  </section>
+
+  <!-- ==================================================== on the phone -->
+  <section class="wrap sect shots" id="screens">
+    <div class="head split">
+      <h2>the editor, find and replace, and settings.</h2>
+      <p>Three screens, no sidebar of settings you never open. Everything below is a capture from 1.0.4 on a phone, in the Midnight theme.</p>
+    </div>
+    <ul class="phones">
+      <li class="phone">
+        <h3>the editor</h3>
+        <p>Two tabs open, line numbers down the left, cursor position in the status bar.</p>
+        <span class="dev">
+          <img src="assets/img/shot-editor.png" alt="Kotlin source in the editor, with syntax colours, line numbers and two open tabs">
+        </span>
+      </li>
+      <li class="phone">
+        <h3>find and replace</h3>
+        <p>Case, whole word and regex toggles, a live match count, replace all as one undo.</p>
+        <span class="dev">
+          <img src="assets/img/shot-find.png" alt="Find and replace open over a Kotlin file, with every match highlighted">
+        </span>
+      </li>
+      <li class="phone">
+        <h3>settings</h3>
+        <p>Theme, accent, font and spacing, applied to the sample above as you change them.</p>
+        <span class="dev">
+          <img src="assets/img/shot-settings.png" alt="Editor settings: a live code preview above theme and type controls">
+        </span>
+      </li>
+    </ul>
+    <p class="keep">Screens captured on a Pixel at 1080 × 2280. <a href="https://github.com/nullstacks/CodeEditor/releases/latest">Get the APK</a> to see them yourself.</p>
+  </section>
+
+  <!-- ===================================================== features -->
+  <section class="wrap sect" id="editor-features">
+    <div class="head split">
+      <h2>what you get in 2.6 megabytes.</h2>
+      <p>No plugins, no accounts, no settings you have to earn. Every feature below ships in the APK you just downloaded.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>syntax highlighting by file extension</h3>
+        <p>Colouring is picked from the extension, so a <code>.kt</code> file is Kotlin and a <code>.md</code> file is Markdown without you choosing anything.</p>
+        <div class="fig">
+          <div class="ftabs">
+            <span class="on"><img src="assets/icons/kotlin.svg" alt="">LineIndex.kt</span>
+            <span><img src="assets/icons/md.svg" alt="">README.md</span>
+            <span><img src="assets/icons/json.svg" alt="">theme.json</span>
+          </div>
+          <div class="fbars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>find and replace with regex</h3>
+        <p>Match case, whole words, regular expressions, and replace-all as one undoable edit. Matches stay highlighted while you scroll.</p>
+        <div class="fig ffind">
+          <div class="row">
+            <span class="box act">checkpoints</span>
+            <span style="font-size:11px;color:#55555f">4 of 7</span>
+          </div>
+          <div class="meta">
+            <span class="pill on">Aa</span>
+            <span class="pill on">ab</span>
+            <span class="pill">.*</span>
+            <span style="margin-left:auto">$1 · \n · \t</span>
+          </div>
+          <div class="fsrch">
+            <div><span style="color:#7c869c">17</span> <span style="color:#bb9af7">val</span> block = offset / BLOCK_SIZE</div>
+            <div><span style="color:#7c869c">18</span> <span style="color:#bb9af7">val</span> <span style="background:rgba(248,198,35,.26);border-radius:2px">checkpoint</span>s[minOf(block, …)]</div>
+            <div><span style="color:#7c869c">19</span> <span style="color:#bb9af7">var</span> current = <span style="background:rgba(248,198,35,.26);border-radius:2px">checkpoint</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>eight editor themes</h3>
+        <p>Midnight, Paper, AMOLED, Dracula, Nord, Monokai, Solarized Dark and Solarized Light. The keyboard takes the theme too.</p>
+        <div class="fig">
+          <div class="fswatch" id="swatch">
+            <button type="button" data-theme="midnight" aria-pressed="true" aria-label="Midnight theme">
+              <span class="chipset" style="background:#0f1117"><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i></span>
+              <span class="cap">Midnight</span>
+            </button>
+            <button type="button" data-theme="paper" aria-pressed="false" aria-label="Paper theme">
+              <span class="chipset" style="background:#fbfaf7"><i style="background:#8250df"></i><i style="background:#2e7d32"></i><i style="background:#c2570c"></i></span>
+              <span class="cap">Paper</span>
+            </button>
+            <button type="button" data-theme="dracula" aria-pressed="false" aria-label="Dracula theme">
+              <span class="chipset" style="background:#282a36"><i style="background:#ff79c6"></i><i style="background:#f1fa8c"></i><i style="background:#8be9fd"></i></span>
+              <span class="cap">Dracula</span>
+            </button>
+            <button type="button" data-theme="nord" aria-pressed="false" aria-label="Nord theme">
+              <span class="chipset" style="background:#2e3440"><i style="background:#81a1c1"></i><i style="background:#a3be8c"></i><i style="background:#b48ead"></i></span>
+              <span class="cap">Nord</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>keyboard shortcuts</h3>
+        <p>Pair a tablet keyboard and the usual shortcuts work. Ctrl+O, Ctrl+S, Ctrl+F, Ctrl+H, F3. Holding them does not open a menu first.</p>
+        <div class="fig">
+          <div class="keys">
+            <div><kbd>Ctrl</kbd><kbd>O</kbd><span>open files</span></div>
+            <div><kbd>Ctrl</kbd><kbd>S</kbd><span>save the active file</span></div>
+            <div><kbd>Ctrl</kbd><kbd>F</kbd><span>find</span></div>
+            <div><kbd>Ctrl</kbd><kbd>H</kbd><span>find and replace</span></div>
+            <div><kbd>F3</kbd><span>next match</span></div>
+            <div><kbd>Shift</kbd><kbd>F3</kbd><span>previous match</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================= studio -->
+  <section class="wrap sect" id="themes">
+    <div class="head split">
+      <h2>the theme switches the code, not just the chrome.</h2>
+      <p>Pick a palette below. Every token on screen, from keyword to comment, comes from the same table the app uses at runtime.</p>
+    </div>
+
+    <div class="studio">
+      <div class="studio-win">
+        <div class="win-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-title" id="st-title">LineIndex.kt · Midnight</span>
+        </div>
+        <div class="ed" id="studio-ed">
+          <div class="ed-tabs" aria-hidden="true">
+            <span class="ed-tab" aria-selected="true"><img src="assets/icons/kotlin.svg" alt="">LineIndex.kt</span>
+            <span class="ed-tab"><img src="assets/icons/md.svg" alt="">README.md</span>
+          </div>
+          <div class="ed-body">
+            <div class="ed-gutter" id="st-gutter" aria-hidden="true"></div>
+            <div class="ed-code">
+              <code id="st-code"></code>
+            </div>
+          </div>
+          <div class="ed-status">
+            <span id="st-lang">Kotlin</span>
+            <span>ln 1, col 1</span>
+            <span class="sp" id="st-pal">Midnight</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="themes" role="group" aria-label="Editor theme">
+        <p class="lbl">EDITOR PALETTE</p>
+        <button type="button" data-theme="midnight" aria-pressed="true">
+          <span class="sw" aria-hidden="true"><i style="background:#0f1117"></i><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i><i style="background:#5c6685"></i></span>
+          <span class="nm">Midnight</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="paper" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#fbfaf7"></i><i style="background:#8250df"></i><i style="background:#2e7d32"></i><i style="background:#c2570c"></i><i style="background:#0b7285"></i><i style="background:#9aa0b4"></i></span>
+          <span class="nm">Paper</span><span class="dk">light</span>
+        </button>
+        <button type="button" data-theme="amoled" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#000"></i><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i><i style="background:#5c6370"></i></span>
+          <span class="nm">AMOLED</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="dracula" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#282a36"></i><i style="background:#ff79c6"></i><i style="background:#f1fa8c"></i><i style="background:#ffb86c"></i><i style="background:#8be9fd"></i><i style="background:#6272a4"></i></span>
+          <span class="nm">Dracula</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="nord" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#2e3440"></i><i style="background:#81a1c1"></i><i style="background:#a3be8c"></i><i style="background:#b48ead"></i><i style="background:#8fbcbb"></i><i style="background:#616e88"></i></span>
+          <span class="nm">Nord</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="monokai" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#272822"></i><i style="background:#f92672"></i><i style="background:#e6db74"></i><i style="background:#ae81ff"></i><i style="background:#66d9ef"></i><i style="background:#75715e"></i></span>
+          <span class="nm">Monokai</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="solardark" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#002b36"></i><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i><i style="background:#586e75"></i></span>
+          <span class="nm">Solarized Dark</span><span class="dk">dark</span>
+        </button>
+        <button type="button" data-theme="solarlight" aria-pressed="false">
+          <span class="sw" aria-hidden="true"><i style="background:#fdf6e3"></i><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i><i style="background:#93a1a1"></i></span>
+          <span class="nm">Solarized Light</span><span class="dk">light</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= free -->
+  <section class="free sect">
+    <h2 class="vh">What it costs</h2>
+    <p class="free-lede">One download, no licence key, no second tier.</p>
+    <span class="zero" aria-hidden="true">free</span>
+    <ul>
+      <li>Apache-2.0 source</li>
+      <li>no telemetry</li>
+      <li>no account</li>
+      <li>works offline</li>
+    </ul>
+  </section>
+
+  <!-- ======================================================= install -->
+  <section class="wrap sect" id="install">
+    <div class="head">
+      <h2>on your phone in four steps.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step sky">
+        <span class="n">1</span>
+        <h3>download</h3>
+        <p>Grab the signed 1.0.4 APK. 2.6 MB, Android 7.0 or newer.</p>
+        <div class="mk">
+          <a href="https://github.com/nullstacks/CodeEditor/releases/latest">get the apk</a>
+        </div>
+      </li>
+      <li class="step lemon">
+        <span class="n">2</span>
+        <h3>allow install</h3>
+        <p>Android asks once. Allow installs from your browser or file manager.</p>
+        <div class="mk">
+          <div class="chipset"><span><img src="assets/icons/android.svg" alt="">allow from this source</span></div>
+        </div>
+      </li>
+      <li class="step pink">
+        <span class="n">3</span>
+        <h3>open a file</h3>
+        <p>Use the system document picker. Any folder your phone can read.</p>
+        <div class="mk">
+          <div class="shapes" aria-hidden="true">
+            <i style="background:#ff5c9d"></i><i style="background:#8d5cf0"></i><i style="background:#2f7bf2"></i>
+            <i style="background:#1fb866"></i><i style="background:#f8c623"></i><i style="background:#ff7d1f"></i>
+          </div>
+        </div>
+      </li>
+      <li class="step lime">
+        <span class="n">4</span>
+        <h3>start typing</h3>
+        <p>Tabs, symbols and the theme are already where you left them.</p>
+        <div class="mk">
+          <div class="chipset"><span class="task"><img src="assets/icons/kotlin.svg" alt="">Kt</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- =========================================================== faq -->
+  <section class="wrap sect faq" id="faq">
+    <div class="faq-side">
+      <h2>questions.</h2>
+      <p>Everything the README answers, in fewer words.</p>
+      <img class="bot" src="assets/art/caret-blue.svg" alt="">
+    </div>
+    <div class="qs">
+      <details open>
+        <summary>What does it run on? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Android 7.0 (API 24) and up, on any phone or tablet. There's no iOS or desktop build.</p>
+      </details>
+      <details>
+        <summary>How large a file can it open? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Files up to 24 MB. Anything larger is refused before it loads, so the editor can't be pushed into an out-of-memory crash.</p>
+      </details>
+      <details>
+        <summary>Does it send anything anywhere? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>No. There is no analytics, no crash reporting and no network permission to spend. Everything happens on the device.</p>
+      </details>
+      <details>
+        <summary>Can I install it over an older build? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Yes. Releases are signed with the same key, so installing 1.0.4 over an earlier GitHub build updates it in place and keeps your settings.</p>
+      </details>
+      <details>
+        <summary>What does the regex replace support? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>Capture groups <code>$1</code> through <code>$9</code>, plus <code>\n</code> for a newline and <code>\t</code> for a tab. Replace-all lands as one undoable edit.</p>
+      </details>
+      <details>
+        <summary>Can I build it myself? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p>JDK 17 and Android SDK Platform 34, then <code>./gradlew assembleDebug</code>. The debug APK lands in <code>app/build/outputs/apk/debug/</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ======================================================= closing -->
+  <section class="end">
+    <img class="bg" src="assets/scenes/coast.svg" alt="" aria-hidden="true">
+    <div class="end-in">
+      <h2>open a file <img class="sp" src="assets/art/caret-yellow.svg" alt=""> tonight.</h2>
+      <p>2.6 MB, free, and it opens the file you were already going to edit.</p>
+      <div class="actions">
+        <a class="btn dark" href="https://github.com/nullstacks/CodeEditor/releases/latest">download for android</a>
+        <a class="btn light" href="https://github.com/nullstacks/CodeEditor">read the source</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#main"><img src="assets/img/logo.svg" alt=""><span>Code Editor</span></a>
+      <p>A code and plain-text editor for Android. Built by nullstacks.</p>
+      <a class="foot-mail" href="https://github.com/nullstacks">github.com/nullstacks</a>
+    </div>
+    <div>
+      <p class="gl">APP</p>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor/releases/latest">Download</a>
+      <a class="ln2" href="#install">Install</a>
+      <a class="ln2" href="#themes">Themes</a>
+      <a class="ln2" href="#faq">Questions</a>
+    </div>
+    <div>
+      <p class="gl">SOURCE</p>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor">Repository</a>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor/releases">Releases</a>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor#build-from-source">Build from source</a>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor/issues">Issues</a>
+    </div>
+    <div>
+      <p class="gl">ELSEWHERE</p>
+      <a class="ln2" href="https://github.com/nullstacks">nullstacks</a>
+      <a class="ln2" href="https://github.com/nullstacks/CodeEditor/blob/main/README.md">README</a>
+    </div>
+  </div>
+  <p class="foot-fine">
+    Code Editor 1.0.4 · Android 7.0+ · 2.6 MB signed APK ·
+    <span>Source under Apache-2.0.</span>
+  </p>
+</footer>
+
+<script src="assets/files.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>
