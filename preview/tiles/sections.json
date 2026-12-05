@@ -1,0 +1,418 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 8501,
+   "screens": 9.45,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero",
+     "top": 75,
+     "h": 825,
+     "hScreens": 0.92,
+     "offGrid": 825,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 75
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "div",
+     "id": "",
+     "cls": "hero-stage",
+     "top": 1050,
+     "h": 785,
+     "hScreens": 0.87,
+     "offGrid": 785,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 1050
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "",
+     "cls": "wrap sect say",
+     "top": 1985,
+     "h": 220,
+     "hScreens": 0.24,
+     "offGrid": 220,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1985
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "screens",
+     "cls": "wrap sect shots",
+     "top": 2355,
+     "h": 980,
+     "hScreens": 1.09,
+     "offGrid": 80,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 2355
+      },
+      {
+       "file": "desktop-sec-04-b.jpg",
+       "scrollY": 2435
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "editor-features",
+     "cls": "wrap sect",
+     "top": 3485,
+     "h": 1156,
+     "hScreens": 1.28,
+     "offGrid": 256,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 3485
+      },
+      {
+       "file": "desktop-sec-05-b.jpg",
+       "scrollY": 3741
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "themes",
+     "cls": "wrap sect",
+     "top": 4791,
+     "h": 414,
+     "hScreens": 0.46,
+     "offGrid": 414,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 4791
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "",
+     "cls": "free sect",
+     "top": 5355,
+     "h": 825,
+     "hScreens": 0.92,
+     "offGrid": 825,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 5355
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "section",
+     "id": "install",
+     "cls": "wrap sect",
+     "top": 6330,
+     "h": 402,
+     "hScreens": 0.45,
+     "offGrid": 402,
+     "tiles": [
+      {
+       "file": "desktop-sec-08-a.jpg",
+       "scrollY": 6330
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "tag": "section",
+     "id": "faq",
+     "cls": "wrap sect faq",
+     "top": 6883,
+     "h": 518,
+     "hScreens": 0.58,
+     "offGrid": 518,
+     "tiles": [
+      {
+       "file": "desktop-sec-09-a.jpg",
+       "scrollY": 6883
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "tag": "section",
+     "id": "",
+     "cls": "end",
+     "top": 7550,
+     "h": 495,
+     "hScreens": 0.55,
+     "offGrid": 495,
+     "tiles": [
+      {
+       "file": "desktop-sec-10-a.jpg",
+       "scrollY": 7550
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "tag": "footer",
+     "id": "",
+     "cls": "foot",
+     "top": 8195,
+     "h": 306,
+     "hScreens": 0.34,
+     "offGrid": 306,
+     "tiles": [
+      {
+       "file": "desktop-sec-11-a.jpg",
+       "scrollY": 7601,
+       "cutTop": 594,
+       "height": 306
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 0,
+   "scrollHeight": 12624,
+   "screens": 14.96,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "hero",
+     "top": 72,
+     "h": 769,
+     "hScreens": 0.91,
+     "offGrid": 769,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 72
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "div",
+     "id": "",
+     "cls": "hero-stage",
+     "top": 925,
+     "h": 1333,
+     "hScreens": 1.58,
+     "offGrid": 489,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 925
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 1414
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "",
+     "cls": "wrap sect say",
+     "top": 2342,
+     "h": 189,
+     "hScreens": 0.22,
+     "offGrid": 189,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 2342
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "screens",
+     "cls": "wrap sect shots",
+     "top": 2614,
+     "h": 2433,
+     "hScreens": 2.88,
+     "offGrid": 745,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 2614
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 3458
+      },
+      {
+       "file": "mobile-sec-04-c.jpg",
+       "scrollY": 4203
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "editor-features",
+     "cls": "wrap sect",
+     "top": 5132,
+     "h": 2005,
+     "hScreens": 2.38,
+     "offGrid": 317,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5132
+      },
+      {
+       "file": "mobile-sec-05-b.jpg",
+       "scrollY": 5976
+      },
+      {
+       "file": "mobile-sec-05-c.jpg",
+       "scrollY": 6293
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "themes",
+     "cls": "wrap sect",
+     "top": 7221,
+     "h": 1122,
+     "hScreens": 1.33,
+     "offGrid": 278,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 7221
+      },
+      {
+       "file": "mobile-sec-06-b.jpg",
+       "scrollY": 7499
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "section",
+     "id": "",
+     "cls": "free sect",
+     "top": 8427,
+     "h": 769,
+     "hScreens": 0.91,
+     "offGrid": 769,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 8427
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "tag": "section",
+     "id": "install",
+     "cls": "wrap sect",
+     "top": 9280,
+     "h": 1150,
+     "hScreens": 1.36,
+     "offGrid": 306,
+     "tiles": [
+      {
+       "file": "mobile-sec-08-a.jpg",
+       "scrollY": 9280
+      },
+      {
+       "file": "mobile-sec-08-b.jpg",
+       "scrollY": 9586
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "tag": "section",
+     "id": "faq",
+     "cls": "wrap sect faq",
+     "top": 10514,
+     "h": 810,
+     "hScreens": 0.96,
+     "offGrid": 810,
+     "tiles": [
+      {
+       "file": "mobile-sec-09-a.jpg",
+       "scrollY": 10514
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "tag": "section",
+     "id": "",
+     "cls": "end",
+     "top": 11407,
+     "h": 431,
+     "hScreens": 0.51,
+     "offGrid": 431,
+     "tiles": [
+      {
+       "file": "mobile-sec-10-a.jpg",
+       "scrollY": 11407
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "tag": "footer",
+     "id": "",
+     "cls": "foot",
+     "top": 11922,
+     "h": 702,
+     "hScreens": 0.83,
+     "offGrid": 702,
+     "tiles": [
+      {
+       "file": "mobile-sec-11-a.jpg",
+       "scrollY": 11780,
+       "cutTop": 142,
+       "height": 702
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-05T03:42:33.030Z"
+}

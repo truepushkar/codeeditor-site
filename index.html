@@ -10,8 +10,8 @@
 <meta property="og:title" content="Code Editor: a code editor for Android">
 <meta property="og:description" content="Syntax highlighting, tabs, find and replace, and eight themes on Android 7.0 and up. Free, signed APK.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/shot-editor.png">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<meta property="og:image" content="assets/img/panel-editor.png">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>
   /* Arm the hero's entrance only when motion is allowed, and before the first
      paint, so a slow or blocked script cannot leave the hero hidden. */
@@ -103,6 +103,7 @@
   </section>
 
   <!-- ========================================================== stage -->
+  <!-- The real app, in a phone frame, on the illustrated scene. No invented UI. -->
   <div class="hero-stage">
     <div class="stage">
       <img class="bg" src="assets/scenes/stage.svg" alt="" aria-hidden="true">
@@ -114,70 +115,31 @@
         <img src="assets/art/hop.svg" alt="" style="width:42px;height:42px">
       </div>
 
-      <div class="win">
-        <div class="win-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="win-title">LineIndex.kt · Code Editor</span>
-          <span class="win-note">a working window. type in it.</span>
-        </div>
-
-        <div class="ed" id="editor">
-          <div class="ed-tabs" role="tablist" aria-label="Open files">
-            <button class="ed-tab" role="tab" aria-selected="true" id="tab-1" aria-controls="code-1" data-lang="Kotlin">
-              <img src="assets/icons/kotlin.svg" alt="">LineIndex.kt<span class="dot"></span>
-            </button>
-            <button class="ed-tab" role="tab" aria-selected="false" id="tab-2" aria-controls="code-2" data-lang="Markdown">
-              <img src="assets/icons/md.svg" alt="">README.md
-            </button>
-            <button class="ed-tab" role="tab" aria-selected="false" id="tab-3" aria-controls="code-3" data-lang="Rust">
-              <img src="assets/icons/rust.svg" alt="">search.rs
-            </button>
-            <button class="ed-tab" role="tab" aria-selected="false" id="tab-4" aria-controls="code-4" data-lang="JSON">
-              <img src="assets/icons/json.svg" alt="">theme.json
-            </button>
+      <div class="devices">
+        <figure class="device">
+          <div class="phone">
+            <img src="assets/img/panel-editor.png"
+                 alt="The Code Editor app on Android: the Notebook.kt tab open beside Field Notes.md, line numbers down the left, and Kotlin source with syntax colours."
+                 width="540" height="960" loading="eager" decoding="async">
           </div>
-
-          <div class="ed-body">
-            <div class="ed-gutter" aria-hidden="true" id="gutter"></div>
-            <div class="ed-code" id="code-scroll" role="tabpanel" aria-labelledby="tab-1">
-              <code id="editor-code"></code>
-            </div>
+        </figure>
+        <figure class="device d2">
+          <div class="phone">
+            <img src="assets/img/panel-find.png"
+                 alt="Find and replace in the app: a find field holding title, a replace field holding heading, match-case, whole-word and regex toggles, a count of 1 of 7, and the match highlighted in the code."
+                 width="540" height="960" loading="lazy" decoding="async">
           </div>
-
-          <div class="findbar" id="findbar" hidden>
-            <input id="fq" type="search" placeholder="find" aria-label="Find text" autocomplete="off" spellcheck="false">
-            <input id="fr" type="text" placeholder="replace" aria-label="Replace with" autocomplete="off" spellcheck="false">
-            <button class="tog" type="button" id="fcase" aria-pressed="false" aria-label="Match case">Aa</button>
-            <button class="tog" type="button" id="fword" aria-pressed="false" aria-label="Whole word">ab</button>
-            <button class="tog" type="button" id="fregex" aria-pressed="false" aria-label="Regular expression">.*</button>
-            <span class="fc" id="fcount" aria-live="polite">0/0</span>
-            <button class="tog" type="button" id="fprev" aria-label="Previous match">↑</button>
-            <button class="tog" type="button" id="fnext" aria-label="Next match">↓</button>
-            <button class="tog" type="button" id="fall" aria-label="Replace all" style="min-width:52px">all</button>
+        </figure>
+        <figure class="device d3">
+          <div class="phone">
+            <img src="assets/img/panel-settings.png"
+                 alt="The app's settings screen: a live code preview above Appearance, theme choices and accent-colour swatches."
+                 width="540" height="1052" loading="lazy" decoding="async">
           </div>
-
-          <div class="symbar" aria-label="Symbols">
-            <button type="button">{</button><button type="button">}</button><button type="button">(</button>
-            <button type="button">)</button><button type="button">[</button><button type="button">]</button>
-            <button type="button">&lt;</button><button type="button">&gt;</button><button type="button">=</button>
-            <button type="button">+</button><button type="button">-</button><button type="button">/</button>
-            <button type="button">;</button><button type="button">:</button><button type="button">_</button>
-            <button type="button">→</button><button type="button">⇥</button>
-          </div>
-
-          <div class="ed-status">
-            <span>Kotlin</span>
-            <span id="stat-pos">ln 1, col 1</span>
-            <span id="stat-count">42 lines</span>
-            <span class="sp">UTF-8 · LF · spaces: 4</span>
-          </div>
-        </div>
+        </figure>
       </div>
 
-      <a class="stage-tag" href="#editor">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-        <span>try find and replace: press Ctrl+F</span>
-      </a>
+      <p class="stage-tag">The app at 1080 × 2280. <a href="https://github.com/nullstacks/CodeEditor/releases/latest">Install it</a> and see.</p>
     </div>
 
     <div class="rail" aria-label="Supported languages">
@@ -196,7 +158,6 @@
     </div>
   </div>
 
-
   <!-- =================================================== statement -->
   <section class="wrap sect say">
     <h2 class="vh">What it does</h2>
@@ -214,25 +175,25 @@
       <p>Three screens, no sidebar of settings you never open. Everything below is a capture from 1.0.4 on a phone, in the Midnight theme.</p>
     </div>
     <ul class="phones">
-      <li class="phone">
+      <li class="phone-card">
         <h3>the editor</h3>
         <p>Two tabs open, line numbers down the left, cursor position in the status bar.</p>
         <span class="dev">
-          <img src="assets/img/shot-editor.png" alt="Kotlin source in the editor, with syntax colours, line numbers and two open tabs">
+          <img src="assets/img/panel-editor.png" alt="Kotlin source in the editor, with syntax colours, line numbers and two open tabs">
         </span>
       </li>
-      <li class="phone">
+      <li class="phone-card">
         <h3>find and replace</h3>
         <p>Case, whole word and regex toggles, a live match count, replace all as one undo.</p>
         <span class="dev">
-          <img src="assets/img/shot-find.png" alt="Find and replace open over a Kotlin file, with every match highlighted">
+          <img src="assets/img/panel-find.png" alt="Find and replace open over a Kotlin file, with every match highlighted">
         </span>
       </li>
-      <li class="phone">
+      <li class="phone-card">
         <h3>settings</h3>
         <p>Theme, accent, font and spacing, applied to the sample above as you change them.</p>
         <span class="dev">
-          <img src="assets/img/shot-settings.png" alt="Editor settings: a live code preview above theme and type controls">
+          <img src="assets/img/panel-settings.png" alt="Editor settings: a live code preview above theme and type controls">
         </span>
       </li>
     </ul>
@@ -250,60 +211,30 @@
       <article class="card">
         <h3>syntax highlighting by file extension</h3>
         <p>Colouring is picked from the extension, so a <code>.kt</code> file is Kotlin and a <code>.md</code> file is Markdown without you choosing anything.</p>
-        <div class="fig">
-          <div class="ftabs">
-            <span class="on"><img src="assets/icons/kotlin.svg" alt="">LineIndex.kt</span>
-            <span><img src="assets/icons/md.svg" alt="">README.md</span>
-            <span><img src="assets/icons/json.svg" alt="">theme.json</span>
-          </div>
-          <div class="fbars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="fig shot-fig">
+          <img src="assets/img/band-tabs.png"
+               alt="The app's tab strip: Field Notes.md and Notebook.kt open side by side, with Notebook.kt active."
+               width="540" height="90" loading="lazy" decoding="async">
         </div>
       </article>
 
       <article class="card">
         <h3>find and replace with regex</h3>
         <p>Match case, whole words, regular expressions, and replace-all as one undoable edit. Matches stay highlighted while you scroll.</p>
-        <div class="fig ffind">
-          <div class="row">
-            <span class="box act">checkpoints</span>
-            <span style="font-size:11px;color:#55555f">4 of 7</span>
-          </div>
-          <div class="meta">
-            <span class="pill on">Aa</span>
-            <span class="pill on">ab</span>
-            <span class="pill">.*</span>
-            <span style="margin-left:auto">$1 · \n · \t</span>
-          </div>
-          <div class="fsrch">
-            <div><span style="color:#7c869c">17</span> <span style="color:#bb9af7">val</span> block = offset / BLOCK_SIZE</div>
-            <div><span style="color:#7c869c">18</span> <span style="color:#bb9af7">val</span> <span style="background:rgba(248,198,35,.26);border-radius:2px">checkpoint</span>s[minOf(block, …)]</div>
-            <div><span style="color:#7c869c">19</span> <span style="color:#bb9af7">var</span> current = <span style="background:rgba(248,198,35,.26);border-radius:2px">checkpoint</span></div>
-          </div>
+        <div class="fig shot-fig">
+          <img src="assets/img/band-find.png"
+               alt="The app's find and replace bar open over the file: a find field holding title, a replace field holding heading, and the match highlighted in the code."
+               width="540" height="255" loading="lazy" decoding="async">
         </div>
       </article>
 
       <article class="card">
         <h3>eight editor themes</h3>
-        <p>Midnight, Paper, AMOLED, Dracula, Nord, Monokai, Solarized Dark and Solarized Light. The keyboard takes the theme too.</p>
-        <div class="fig">
-          <div class="fswatch" id="swatch">
-            <button type="button" data-theme="midnight" aria-pressed="true" aria-label="Midnight theme">
-              <span class="chipset" style="background:#0f1117"><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i></span>
-              <span class="cap">Midnight</span>
-            </button>
-            <button type="button" data-theme="paper" aria-pressed="false" aria-label="Paper theme">
-              <span class="chipset" style="background:#fbfaf7"><i style="background:#8250df"></i><i style="background:#2e7d32"></i><i style="background:#c2570c"></i></span>
-              <span class="cap">Paper</span>
-            </button>
-            <button type="button" data-theme="dracula" aria-pressed="false" aria-label="Dracula theme">
-              <span class="chipset" style="background:#282a36"><i style="background:#ff79c6"></i><i style="background:#f1fa8c"></i><i style="background:#8be9fd"></i></span>
-              <span class="cap">Dracula</span>
-            </button>
-            <button type="button" data-theme="nord" aria-pressed="false" aria-label="Nord theme">
-              <span class="chipset" style="background:#2e3440"><i style="background:#81a1c1"></i><i style="background:#a3be8c"></i><i style="background:#b48ead"></i></span>
-              <span class="cap">Nord</span>
-            </button>
-          </div>
+        <p>Midnight, Paper, AMOLED, Dracula, Nord, Monokai, Solarized Dark and Solarized Light, each with its own accent colour and font.</p>
+        <div class="fig shot-fig">
+          <img src="assets/img/band-themes.png"
+               alt="The app's Theme row: System, Midnight and Paper thumbnails, with Midnight selected, above a row of accent-colour swatches."
+               width="540" height="359" loading="lazy" decoding="async">
         </div>
       </article>
 
@@ -324,73 +255,49 @@
     </div>
   </section>
 
-  <!-- ======================================================= studio -->
+  <!-- ======================================================= themes -->
   <section class="wrap sect" id="themes">
     <div class="head split">
-      <h2>the theme switches the code, not just the chrome.</h2>
-      <p>Pick a palette below. Every token on screen, from keyword to comment, comes from the same table the app uses at runtime.</p>
+      <h2>eight themes, each one a real table of colours.</h2>
+      <p>Choose a theme in Settings and every token changes with it: keyword, string, number and type. These are the eight the app ships.</p>
     </div>
 
-    <div class="studio">
-      <div class="studio-win">
-        <div class="win-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="win-title" id="st-title">LineIndex.kt · Midnight</span>
-        </div>
-        <div class="ed" id="studio-ed">
-          <div class="ed-tabs" aria-hidden="true">
-            <span class="ed-tab" aria-selected="true"><img src="assets/icons/kotlin.svg" alt="">LineIndex.kt</span>
-            <span class="ed-tab"><img src="assets/icons/md.svg" alt="">README.md</span>
-          </div>
-          <div class="ed-body">
-            <div class="ed-gutter" id="st-gutter" aria-hidden="true"></div>
-            <div class="ed-code">
-              <code id="st-code"></code>
-            </div>
-          </div>
-          <div class="ed-status">
-            <span id="st-lang">Kotlin</span>
-            <span>ln 1, col 1</span>
-            <span class="sp" id="st-pal">Midnight</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="themes" role="group" aria-label="Editor theme">
-        <p class="lbl">EDITOR PALETTE</p>
-        <button type="button" data-theme="midnight" aria-pressed="true">
-          <span class="sw" aria-hidden="true"><i style="background:#0f1117"></i><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i><i style="background:#5c6685"></i></span>
-          <span class="nm">Midnight</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="paper" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#fbfaf7"></i><i style="background:#8250df"></i><i style="background:#2e7d32"></i><i style="background:#c2570c"></i><i style="background:#0b7285"></i><i style="background:#9aa0b4"></i></span>
-          <span class="nm">Paper</span><span class="dk">light</span>
-        </button>
-        <button type="button" data-theme="amoled" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#000"></i><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i><i style="background:#5c6370"></i></span>
-          <span class="nm">AMOLED</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="dracula" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#282a36"></i><i style="background:#ff79c6"></i><i style="background:#f1fa8c"></i><i style="background:#ffb86c"></i><i style="background:#8be9fd"></i><i style="background:#6272a4"></i></span>
-          <span class="nm">Dracula</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="nord" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#2e3440"></i><i style="background:#81a1c1"></i><i style="background:#a3be8c"></i><i style="background:#b48ead"></i><i style="background:#8fbcbb"></i><i style="background:#616e88"></i></span>
-          <span class="nm">Nord</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="monokai" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#272822"></i><i style="background:#f92672"></i><i style="background:#e6db74"></i><i style="background:#ae81ff"></i><i style="background:#66d9ef"></i><i style="background:#75715e"></i></span>
-          <span class="nm">Monokai</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="solardark" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#002b36"></i><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i><i style="background:#586e75"></i></span>
-          <span class="nm">Solarized Dark</span><span class="dk">dark</span>
-        </button>
-        <button type="button" data-theme="solarlight" aria-pressed="false">
-          <span class="sw" aria-hidden="true"><i style="background:#fdf6e3"></i><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i><i style="background:#93a1a1"></i></span>
-          <span class="nm">Solarized Light</span><span class="dk">light</span>
-        </button>
-      </div>
+    <div class="palettes">
+      <ul>
+        <li>
+          <span class="pal" style="background:#0f1117"><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i></span>
+          <b>Midnight</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#fbfaf7"><i style="background:#8250df"></i><i style="background:#2e7d32"></i><i style="background:#c2570c"></i><i style="background:#0b7285"></i></span>
+          <b>Paper</b><em>light</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#000000"><i style="background:#bb9af7"></i><i style="background:#9ece6a"></i><i style="background:#ff9e64"></i><i style="background:#7dcfff"></i></span>
+          <b>AMOLED</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#282a36"><i style="background:#ff79c6"></i><i style="background:#f1fa8c"></i><i style="background:#ffb86c"></i><i style="background:#8be9fd"></i></span>
+          <b>Dracula</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#2e3440"><i style="background:#81a1c1"></i><i style="background:#a3be8c"></i><i style="background:#b48ead"></i><i style="background:#8fbcbb"></i></span>
+          <b>Nord</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#272822"><i style="background:#f92672"></i><i style="background:#e6db74"></i><i style="background:#ae81ff"></i><i style="background:#66d9ef"></i></span>
+          <b>Monokai</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#002b36"><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i></span>
+          <b>Solarized Dark</b><em>dark</em>
+        </li>
+        <li>
+          <span class="pal" style="background:#fdf6e3"><i style="background:#859900"></i><i style="background:#2aa198"></i><i style="background:#d33682"></i><i style="background:#b58900"></i></span>
+          <b>Solarized Light</b><em>light</em>
+        </li>
+      </ul>
+      <p class="pal-note">The swatches are the app's own token colours. The preview above the list in Settings repaints as you pick one.</p>
     </div>
   </section>
 
@@ -534,7 +441,6 @@
   </p>
 </footer>
 
-<script src="assets/files.js?v=1"></script>
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
